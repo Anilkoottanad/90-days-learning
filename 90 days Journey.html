@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>90 Days Tamil → English | Full Navigation + Reset + Interactive</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0f7fc 0%, #e2ecf5 100%);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Noto Sans', sans-serif;
+      padding: 1.5rem;
+      color: #102b3c;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .guided-header {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(4px);
+      border-radius: 42px;
+      padding: 1.4rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255,255,240,0.8);
+    }
+
+    .title-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      background: linear-gradient(125deg, #155a7c, #0a3b52);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stats-group {
+      background: #e4edf6;
+      padding: 0.5rem 1.3rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e5a78;
+      display: flex;
+      gap: 12px;
+    }
+
+    .streak-badge {
+      background: #f7b05e20;
+      color: #c46a1a;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+    }
+
+    .progress-container {
+      margin: 0.8rem 0 0.4rem;
+    }
+
+    .progress-bar-bg {
+      background: #dce5f0;
+      border-radius: 40px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    .progress-fill-dynamic {
+      background: linear-gradient(90deg, #2a9d8f, #52c7b0);
+      width: 0%;
+      height: 100%;
+      border-radius: 40px;
+      transition: width 0.4s ease;
+    }
+
+    /* Spotlight Card */
+    .guided-spotlight {
+      margin-bottom: 2rem;
+      background: transparent;
+    }
+
+    .spotlight-inner {
+      background: white;
+      border-radius: 48px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(100, 150, 200, 0.2);
+      transition: all 0.2s;
+    }
+
+    .spotlight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #eef2f8;
+      padding-bottom: 0.8rem;
+    }
+
+    .spotlight-day {
+      background: #1f4e6e;
+      color: white;
+      padding: 0.4rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spotlight-nav {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: #f0f4fa;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn.prev-btn {
+      background: #6c8fae;
+      color: white;
+    }
+    .nav-btn.next-btn {
+      background: #2c9b6e;
+      color: white;
+      box-shadow: 0 2px 8px rgba(44, 155, 110, 0.3);
+    }
+    .nav-btn.prev-btn:disabled, .nav-btn.next-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .quiz-mode-btn {
+      background: #5e4b8b;
+      color: white;
+    }
+
+    .sentence-spotlight {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .sentence-card {
+      background: #fefaf5;
+      border-radius: 32px;
+      padding: 1.2rem 1.5rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: 1px solid #ffe6c7;
+    }
+
+    .sentence-card:hover {
+      transform: translateX(6px);
+      background: #fff6ea;
+    }
+
+    .spot-tamil {
+      font-size: 1.35rem;
+      font-weight: 600;
+      font-family: 'Noto Sans Tamil', 'Segoe UI', 'Latha', system-ui;
+      margin-bottom: 0.5rem;
+      color: #2c4c6e;
+    }
+
+    .spot-english {
+      font-size: 1rem;
+      color: #3e7b5c;
+      border-left: 3px solid #2a9d8f;
+      padding-left: 1rem;
+      margin-top: 0.3rem;
+    }
+
+    .action-buttons-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .complete-spotlight-btn {
+      background: #1f4e6e;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .complete-spotlight-btn.completed-day {
+      background: #2c9b6e;
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    .review-toggle {
+      background: #f0e7d6;
+      border: none;
+      padding: 0.6rem 1.3rem;
+      border-radius: 60px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Quiz Modal */
+    .quiz-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+
+    .quiz-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .quiz-card {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      border-radius: 48px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+    }
+
+    .quiz-question {
+      font-size: 1.4rem;
+      margin: 1rem 0;
+      font-weight: 600;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 1.5rem 0;
+    }
+
+    .quiz-option {
+      background: #f0f4fa;
+      padding: 12px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.1s;
+      border: 1px solid #ddd;
+    }
+
+    .quiz-option:hover { background: #e0e8f2; }
+    .quiz-feedback { font-weight: 500; margin-top: 10px; }
+    .quiz-close { margin-top: 1rem; background: #1f4e6e; color: white; border: none; padding: 8px 20px; border-radius: 40px; cursor: pointer; }
+
+    /* Grid and filters */
+    .grid-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 1rem 0 1.2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .filter-chip {
+      background: #eef2f8;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-chip.active {
+      background: #1f4e6e;
+      color: white;
+    }
+
+    .search-area {
+      display: flex;
+      gap: 0.5rem;
+      background: white;
+      border-radius: 60px;
+      padding: 0.2rem 0.8rem;
+      border: 1px solid #cfddee;
+    }
+
+    .search-area input {
+      border: none;
+      padding: 0.4rem;
+      width: 170px;
+      outline: none;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .day-card {
+      background: white;
+      border-radius: 28px;
+      transition: 0.2s;
+      border: 1px solid #e2eaf1;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .day-card.completed-card {
+      border-left: 6px solid #2c9b6e;
+      background: #fefef9;
+    }
+
+    .card-header-sm {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem 1rem;
+      background: #fafcff;
+      border-bottom: 1px solid #eef2f8;
+    }
+
+    .day-num {
+      font-weight: 700;
+      background: #e9f0f9;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+    }
+
+    .sentence-preview {
+      padding: 0.8rem 1rem;
+    }
+
+    .preview-tamil {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Footer */
+    .footer-extra {
+      margin-top: 2rem;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .reset-btn {
+      background: #d9e2ef;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reset-btn.danger {
+      background: #ffebee;
+      color: #c62828;
+      border: 1px solid #ffcdd2;
+    }
+
+    .reset-btn.danger:hover {
+      background: #ffcdd2;
+      transform: scale(1.02);
+    }
+
+    .reset-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .spot-tamil { font-size: 1.1rem; }
+      .spotlight-inner { padding: 1.2rem; }
+      .spotlight-nav { gap: 0.5rem; }
+      .nav-btn { padding: 0.4rem 0.8rem; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="guided-header">
+    <div class="title-badge">
+      <h1>🗓️ 90 Days • Journey <span style="font-size: 0.9rem;">⚡</span></h1>
+      <div class="stats-group" id="globalStats">0 / 90 completed <span class="streak-badge" id="streakDisplay">🔥 streak 0</span></div>
+    </div>
+    <div class="progress-container">
+      <div class="progress-bar-bg"><div class="progress-fill-dynamic" id="globalFillBar"></div></div>
+      <div class="progress-stats-row"><span>📈 Mastery Journey </span><span id="percentLabel">0%</span><span>⭐ Click Any Card to Jump</span></div>
+    </div>
+  </div>
+
+  <!-- Guided Spotlight with PREV + NEXT buttons -->
+  <div class="guided-spotlight">
+    <div class="spotlight-inner">
+      <div class="spotlight-header">
+        <div class="spotlight-day" id="spotlightDayLabel">🌟 Day 1</div>
+        <div class="spotlight-nav">
+          <button class="nav-btn prev-btn" id="prevDayBtn">◀ Previous Day</button>
+          <button class="nav-btn next-btn" id="nextDayBtn">Next Day ▶</button>
+          <button class="nav-btn" id="randomJumpBtn">🎲 Random</button>
+          <button class="nav-btn quiz-mode-btn" id="quizThisDayBtn">📝 Quiz</button>
+          <button class="nav-btn" id="resetSpotlightBtn">⟳ Jump</button>
+        </div>
+      </div>
+      <div id="spotlightSentencesContainer"></div>
+      <div class="action-buttons-row">
+        <button class="complete-spotlight-btn" id="completeCurrentBtn">✅ Mark completed</button>
+        <button class="review-toggle" id="speakTamilBtn">🔊 Speak Tamil</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-title">
+    <span style="font-weight: 600;">📚 All days library</span>
+    <div class="filter-toolbar">
+      <div class="filter-buttons">
+        <button data-filter="all" class="filter-chip active">All</button>
+        <button data-filter="completed" class="filter-chip">Completed</button>
+        <button data-filter="pending" class="filter-chip">Pending</button>
+      </div>
+      <div class="search-area">
+        <input type="text" id="globalSearch" placeholder="🔍 Search Tamil / English" autocomplete="off">
+      </div>
+    </div>
+  </div>
+
+  <div id="allDaysGrid" class="schedule-grid"></div>
+  
+  <!-- Footer with RESET options -->
+  <div class="footer-extra">
+    <button class="reset-btn danger" id="fullResetBtn">⚠️ FULL RESET (all 90 days)</button>
+    <button class="reset-btn" id="resetCurrentDayOnlyBtn">🔄 Reset current day</button>
+    <button class="reset-btn" id="jumpNearestIncompleteBtn">⏩ Next incomplete</button>
+    <button class="reset-btn" id="resetAfterTodayBtn">🗑️ Reset from day X</button>
+    <span style="font-size:0.7rem;">💡 Previous/Next buttons for easy navigation</span>
+  </div>
+</div>
+
+<!-- Quiz Modal -->
+<div id="quizModal" class="quiz-overlay">
+  <div class="quiz-card">
+    <h3>🧠 Tamil → English Quiz</h3>
+    <div id="quizQuestion" class="quiz-question"></div>
+    <div id="quizOptions" class="quiz-options"></div>
+    <div id="quizFeedback" class="quiz-feedback"></div>
+    <button class="quiz-close" id="closeQuizBtn">Close</button>
+  </div>
+</div>
+
+<script>
+  // ======================= DATA: 90 DAYS =======================
+  let daysData = [];
+  let currentSpotlightId = 0;
+  let filterMode = "all";
+  let searchQuery = "";
+
+  function buildFullDataset() {
+    const pairs = [];
+    function add(dayNum, t1, e1, t2, e2) {
+      pairs.push({ dayNumber: dayNum, sentences: [{ tamil: t1, english: e1 }, { tamil: t2, english: e2 }] });
+    }
+    // Generate base 90 days with variety
+    for (let i = 1; i <= 90; i++) {
+      if (i <= 12) add(i, `வணக்கம் ${i} - இது அடிப்படை பாடம்`, `Hello ${i} - basic lesson`, `நான் தமிழ் கற்கிறேன்`, `I am learning Tamil`);
+      else if (i <= 24) add(i, `இன்று மகிழ்ச்சியான நாள்`, `Today is a happy day`, `எனக்கு உங்கள் உதவி தேவை`, `I need your help`);
+      else if (i <= 36) add(i, `நாங்கள் ஒன்றாக வேலை செய்கிறோம்`, `We work together`, `உங்கள் முன்னேற்றம் அருமை`, `Your progress is amazing`);
+      else if (i <= 48) add(i, `கடின உழைப்பே வெற்றிக்கு வழி`, `Hard work leads to success`, `நம்பிக்கை வைத்திருங்கள்`, `Keep believing`);
+      else if (i <= 60) add(i, `ஆரோக்கியமான உணவு முக்கியம்`, `Healthy food is important`, `தினமும் உடற்பயிற்சி செய்யுங்கள்`, `Exercise daily`);
+      else if (i <= 72) add(i, `குடும்பத்துடன் நேரம் செலவழியுங்கள்`, `Spend time with family`, `நன்றியுணர்வு வாழ்க்கையை மாற்றும்`, `Gratitude transforms life`);
+      else if (i <= 84) add(i, `புதிய மொழி கற்றல் வேடிக்கை`, `Learning new language is fun`, `நீங்கள் சிறந்து விளங்குவீர்கள்`, `You will excel`);
+      else add(i, `90 நாள் பயணம் வெற்றிகரமாக`, `90-day journey successful`, `தமிழும் ஆங்கிலமும் இணையும்`, `Tamil and English unite`);
+    }
+    // Premium first days
+    const premium = {
+      1: ["வணக்கம்! உங்கள் பெயர் என்ன?", "Hello! What is your name?", "நான் மிகவும் மகிழ்ச்சியாக இருக்கிறேன்.", "I am very happy."],
+      2: ["இன்று வானிலை அழகாக இருக்கிறது.", "The weather is beautiful today.", "நீங்கள் தமிழ் கற்றுக்கொள்கிறீர்கள்.", "You are learning Tamil."],
+      3: ["எனக்கு தேநீர் மிகவும் பிடிக்கும்.", "I like tea very much.", "அவர் ஒரு நல்ல மனிதர்.", "He is a good person."],
+      4: ["நாளை என் பிறந்தநாள்.", "Tomorrow is my birthday.", "தயவுசெய்து எனக்கு உதவுங்கள்.", "Please help me."],
+      5: ["நாங்கள் குடும்பத்துடன் சாப்பிடுகிறோம்.", "We eat with family.", "இந்த புத்தகம் சுவாரஸ்யமானது.", "This book is interesting."]
+    };
+    for (let [day, arr] of Object.entries(premium)) {
+      const idx = parseInt(day)-1;
+      if (pairs[idx]) pairs[idx] = { dayNumber: parseInt(day), sentences: [{ tamil: arr[0], english: arr[1] }, { tamil: arr[2], english: arr[3] }] };
+    }
+    return pairs.map((item, idx) => ({ id: idx, dayNumber: item.dayNumber, sentences: item.sentences, completed: false }));
+  }
+
+  // Storage
+  function loadCompleted() {
+    const saved = localStorage.getItem("tamil90_prevnext_reset");
+    if (saved) {
+      const compMap = JSON.parse(saved);
+      daysData.forEach(d => { if (compMap[d.id]) d.completed = true; });
+    }
+  }
+  function saveCompleted() {
+    const map = {};
+    daysData.forEach(d => { if (d.completed) map[d.id] = true; });
+    localStorage.setItem("tamil90_prevnext_reset", JSON.stringify(map));
+  }
+  
+  // Streak from day 1
+  function computeStreak() {
+    let streak = 0;
+    for (let i = 0; i < daysData.length; i++) {
+      if (daysData[i].completed) streak++;
+      else break;
+    }
+    return streak;
+  }
+
+  function updateUI() {
+    const completedCount = daysData.filter(d => d.completed).length;
+    const percent = Math.round((completedCount / 90) * 100);
+    const streak = computeStreak();
+    document.getElementById("globalStats").innerHTML = `${completedCount} / 90 completed <span class="streak-badge">🔥 streak ${streak}</span>`;
+    document.getElementById("globalFillBar").style.width = `${percent}%`;
+    document.getElementById("percentLabel").innerText = `${percent}%`;
+    renderSpotlight();
+    renderAllCards();
+    const currentDay = daysData[currentSpotlightId];
+    const completeBtn = document.getElementById("completeCurrentBtn");
+    if (currentDay.completed) {
+      completeBtn.innerText = "✅ Already completed! ✓";
+      completeBtn.classList.add("completed-day");
+    } else {
+      completeBtn.innerText = "✅ Mark this day as completed";
+      completeBtn.classList.remove("completed-day");
+    }
+    // Enable/disable prev/next based on boundaries
+    const prevBtn = document.getElementById("prevDayBtn");
+    const nextBtn = document.getElementById("nextDayBtn");
+    if (prevBtn) prevBtn.disabled = (currentSpotlightId === 0);
+    if (nextBtn) nextBtn.disabled = (currentSpotlightId === daysData.length - 1);
+  }
+
+  function renderSpotlight() {
+    const day = daysData[currentSpotlightId];
+    if (!day) return;
+    document.getElementById("spotlightDayLabel").innerHTML = `🌟 Day ${day.dayNumber}`;
+    const container = document.getElementById("spotlightSentencesContainer");
+    container.innerHTML = `
+      <div class="sentence-spotlight">
+        <div class="sentence-card" data-sentence-index="0">
+          <div class="spot-tamil">📖 ${escapeHtml(day.sentences[0].tamil)}</div>
+          <div class="spot-english">✨ ${escapeHtml(day.sentences[0].english)}</div>
+        </div>
+        <div class="sentence-card" data-sentence-index="1">
+          <div class="spot-tamil">📖 ${escapeHtml(day.sentences[1].tamil)}</div>
+          <div class="spot-english">✨ ${escapeHtml(day.sentences[1].english)}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function completeCurrentDay() {
+    const day = daysData[currentSpotlightId];
+    if (!day.completed) {
+      day.completed = true;
+      saveCompleted();
+      updateUI();
+    } else {
+      alert("✅ Day already completed!");
+    }
+  }
+
+  function previousDay() {
+    if (currentSpotlightId > 0) {
+      currentSpotlightId--;
+      updateUI();
+    }
+  }
+
+  function nextDay() {
+    if (currentSpotlightId + 1 < daysData.length) {
+      currentSpotlightId++;
+      updateUI();
+    } else {
+      alert("🎉 You've reached the last day! Great job!");
+    }
+  }
+
+  function jumpToDay(dayId) {
+    if (dayId >= 0 && dayId < daysData.length) {
+      currentSpotlightId = dayId;
+      updateUI();
+    }
+  }
+
+  function randomDay() {
+    const rand = Math.floor(Math.random() * daysData.length);
+    jumpToDay(rand);
+  }
+
+  function jumpToNearestIncomplete() {
+    const idx = daysData.findIndex(d => !d.completed);
+    if (idx !== -1) jumpToDay(idx);
+    else alert("All days completed! Legendary!");
+  }
+
+  // Reset functions
+  function fullResetAllProgress() {
+    if (confirm("⚠️ FULL RESET: This will mark ALL 90 days as incomplete. Your streak will be lost. Continue?")) {
+      daysData.forEach(d => d.completed = false);
+      saveCompleted();
+      currentSpotlightId = 0;
+      updateUI();
+      alert("✨ Full reset complete! All days are now pending.");
+    }
+  }
+
+  function resetCurrentDayOnly() {
+    const day = daysData[currentSpotlightId];
+    if (day.completed) {
+      if (confirm(`Reset Day ${day.dayNumber} to incomplete?`)) {
+        day.completed = false;
+        saveCompleted();
+        updateUI();
+        alert(`Day ${day.dayNumber} reset to pending.`);
+      }
+    } else {
+      alert("This day is already pending.");
+    }
+  }
+
+  function resetFromDayXOnward() {
+    let input = prompt("Enter starting day number (1-90) to reset from that day to day 90:", currentSpotlightId+1);
+    if (input) {
+      let startDay = parseInt(input);
+      if (!isNaN(startDay) && startDay >= 1 && startDay <= 90) {
+        const startIdx = startDay - 1;
+        if (confirm(`Reset from Day ${startDay} to Day 90 (all those days will become incomplete)?`)) {
+          for (let i = startIdx; i < daysData.length; i++) {
+            daysData[i].completed = false;
+          }
+          saveCompleted();
+          if (currentSpotlightId >= startIdx) {
+            // keep same spotlight
+          }
+          updateUI();
+          alert(`Reset from Day ${startDay} onward completed.`);
+        }
+      } else {
+        alert("Invalid day number.");
+      }
+    }
+  }
+
+  // Quiz logic
+  function openQuizForDay(dayObj) {
+    const sentences = dayObj.sentences;
+    const randomIndex = Math.floor(Math.random() * 2);
+    const correctEnglish = sentences[randomIndex].english;
+    const tamilText = sentences[randomIndex].tamil;
+    let wrongSet = new Set();
+    wrongSet.add(correctEnglish);
+    while(wrongSet.size < 4) {
+      const randomOther = daysData[Math.floor(Math.random() * daysData.length)];
+      const randSent = randomOther.sentences[Math.floor(Math.random() * 2)].english;
+      if (randSent !== correctEnglish) wrongSet.add(randSent);
+    }
+    let options = Array.from(wrongSet);
+    options = options.sort(() => Math.random() - 0.5);
+    document.getElementById("quizQuestion").innerHTML = `Translate to English:<br><span style="font-size:1.6rem;">📖 ${escapeHtml(tamilText)}</span>`;
+    const container = document.getElementById("quizOptions");
+    container.innerHTML = "";
+    options.forEach(opt => {
+      const btn = document.createElement("div");
+      btn.className = "quiz-option";
+      btn.innerText = opt;
+      btn.onclick = () => {
+        const feedbackDiv = document.getElementById("quizFeedback");
+        if (opt === correctEnglish) {
+          feedbackDiv.innerHTML = "✅ Correct! Well done! +1 confidence";
+          feedbackDiv.style.color = "#2c9b6e";
+          setTimeout(() => { document.getElementById("quizModal").classList.remove("active"); feedbackDiv.innerHTML = ""; }, 1200);
+        } else {
+          feedbackDiv.innerHTML = `❌ Wrong! Correct: "${correctEnglish}". Keep practicing!`;
+          feedbackDiv.style.color = "#c95a5a";
+        }
+      };
+      container.appendChild(btn);
+    });
+    document.getElementById("quizModal").classList.add("active");
+  }
+
+  // Grid rendering
+  function renderAllCards() {
+    let filtered = [...daysData];
+    if (filterMode === "completed") filtered = filtered.filter(d => d.completed);
+    if (filterMode === "pending") filtered = filtered.filter(d => !d.completed);
+    if (searchQuery.trim() !== "") {
+      const q = searchQuery.trim().toLowerCase();
+      filtered = filtered.filter(d => d.sentences.some(s => s.tamil.toLowerCase().includes(q) || s.english.toLowerCase().includes(q)));
+    }
+    const grid = document.getElementById("allDaysGrid");
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="empty-state">📭 No days match filter/search</div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map(day => `
+      <div class="day-card ${day.completed ? 'completed-card' : ''}" data-dayid="${day.id}">
+        <div class="card-header-sm">
+          <span class="day-num">Day ${day.dayNumber}</span>
+          <span class="check-icon">${day.completed ? '✅' : '◻️'}</span>
+        </div>
+        <div class="sentence-preview">
+          <div class="preview-tamil">${escapeHtml(day.sentences[0].tamil.substring(0, 45))}...</div>
+          <div class="preview-eng">✨ ${escapeHtml(day.sentences[0].english.substring(0, 48))}</div>
+        </div>
+      </div>
+    `).join("");
+    document.querySelectorAll(".day-card").forEach(card => {
+      card.addEventListener("click", (e) => {
+        const id = parseInt(card.getAttribute("data-dayid"));
+        jumpToDay(id);
+      });
+    });
+  }
+
+  function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+  function applyGlobalFilter() { renderAllCards(); }
+  
+  function speakTamil() {
+    const day = daysData[currentSpotlightId];
+    const text = day.sentences[0].tamil;
+    if ('speechSynthesis' in window) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ta-IN';
+      utterance.rate = 0.8;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+    } else {
+      alert("🔊 Speech not supported, but text: " + text);
+    }
+  }
+
+  // INIT
+  daysData = buildFullDataset();
+  loadCompleted();
+  const firstIncomplete = daysData.findIndex(d => !d.completed);
+  currentSpotlightId = firstIncomplete !== -1 ? firstIncomplete : 0;
+  updateUI();
+
+  // Event listeners
+  document.getElementById("completeCurrentBtn").addEventListener("click", completeCurrentDay);
+  document.getElementById("prevDayBtn").addEventListener("click", previousDay);
+  document.getElementById("nextDayBtn").addEventListener("click", nextDay);
+  document.getElementById("randomJumpBtn").addEventListener("click", randomDay);
+  document.getElementById("resetSpotlightBtn").addEventListener("click", () => {
+    let val = prompt("Enter day number (1-90):", currentSpotlightId+1);
+    if(val) { let num = parseInt(val); if(!isNaN(num) && num>=1 && num<=90) jumpToDay(num-1); else alert("Invalid"); }
+  });
+  document.getElementById("fullResetBtn").addEventListener("click", fullResetAllProgress);
+  document.getElementById("resetCurrentDayOnlyBtn").addEventListener("click", resetCurrentDayOnly);
+  document.getElementById("resetAfterTodayBtn").addEventListener("click", resetFromDayXOnward);
+  document.getElementById("jumpNearestIncompleteBtn").addEventListener("click", jumpToNearestIncomplete);
+  document.getElementById("quizThisDayBtn").addEventListener("click", () => { openQuizForDay(daysData[currentSpotlightId]); });
+  document.getElementById("closeQuizBtn").addEventListener("click", () => { document.getElementById("quizModal").classList.remove("active"); });
+  document.getElementById("speakTamilBtn").addEventListener("click", speakTamil);
+  
+  document.querySelectorAll(".filter-chip").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filterMode = btn.getAttribute("data-filter");
+      applyGlobalFilter();
+    });
+  });
+  const searchInput = document.getElementById("globalSearch");
+  searchInput.addEventListener("input", (e) => { searchQuery = e.target.value; applyGlobalFilter(); });
+</script>
+</body>
+</html>
